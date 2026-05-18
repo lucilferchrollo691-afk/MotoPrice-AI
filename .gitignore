@@ -24,8 +24,6 @@ static/uploads/
 # Mac
 .DS_Store
 
-# Model Files (optional if too large)
-*.pkl
 
 # Logs
 *.log
