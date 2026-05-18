@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorPrice AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MotoPrice<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/history">History</a>
+
+        {% if session.get("user_id") %}
+            <a href="/logout" class="nav-btn">Logout</a>
+        {% else %}
+            <a href="/login" class="nav-btn">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="badge">AI-Powered Resale Intelligence</p>
+
+        <h1>AI-Powered Motorcycle Resale Price Prediction System</h1>
+
+        <p>
+            Predict motorcycle resale prices, view motorcycle showcases,
+            convert predicted prices into multiple currencies, and track your prediction records.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/predict" class="primary-btn">Start Prediction</a>
+            <a href="#gallery" class="secondary-btn">View Motorcycles</a>
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+    <div class="section-header">
+        <div>
+            <p class="badge">Motorcycle Gallery</p>
+            <h2>Featured Motorcycles</h2>
+            <p class="section-subtitle">
+                These images are loaded from your local project folder:
+                <strong>static/images/motorcycles/</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="motor-grid">
+        {% for motorcycle in motorcycles %}
+        <div class="motor-card">
+            <div class="motor-img-box">
+                <img src="{{ motorcycle.image }}" alt="{{ motorcycle.name }}">
+            </div>
+
+            <div class="motor-info">
+                <h3>{{ motorcycle.name }}</h3>
+                <p>Motorcycle display showcase</p>
+                <a href="/predict" class="small-btn">Estimate Price</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

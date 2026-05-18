@@ -1,0 +1,31 @@
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Virtual Environment
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Uploaded Files
+static/uploads/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Mac
+.DS_Store
+
+# Model Files (optional if too large)
+*.pkl
+
+# Logs
+*.log

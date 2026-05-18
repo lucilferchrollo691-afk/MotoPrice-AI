@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MotoPrice AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MotoPrice<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/signup">Signup</a>
+    </div>
+</nav>
+
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="badge">Welcome Back</p>
+        <h1>Login to Your Account</h1>
+        <p class="auth-text">Access price prediction, motorcycle gallery, and your prediction history.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-box">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="auth-link">
+            Don't have an account?
+            <a href="/signup">Create Account</a>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

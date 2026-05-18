@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | MotoPrice AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MotoPrice<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/history">History</a>
+        <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="history-section">
+    <div class="section-header">
+        <div>
+            <p class="badge">Prediction Records</p>
+            <h2>Recent Prediction History</h2>
+            <p class="section-subtitle">
+                Review your latest motorcycle resale price predictions.
+            </p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="history-table">
+            <tr>
+                <th>Motorcycle</th>
+                <th>Year</th>
+                <th>KM Driven</th>
+                <th>Seller Type</th>
+                <th>Owner</th>
+                <th>Predicted Price</th>
+                <th>Date</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record.bike_name }}</td>
+                <td>{{ record.year }}</td>
+                <td>{{ record.km_driven }}</td>
+                <td>{{ record.seller_type }}</td>
+                <td>{{ record.owner }}</td>
+                <td>₱{{ record.predicted_price }}</td>
+                <td>{{ record.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Price | MotoPrice AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MotoPrice<span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/history">History</a>
+        <a href="/logout" class="nav-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="predict-container">
+    <div class="form-card">
+        <p class="badge">Machine Learning Prediction</p>
+
+        <h1>Predict Motorcycle Resale Price</h1>
+
+        <p class="section-subtitle">
+            Enter motorcycle details and let the trained machine learning model estimate its resale value.
+        </p>
+
+        <form method="POST">
+            <input type="text" name="name" placeholder="Motorcycle Model Name" required>
+
+            <input type="number" name="year" placeholder="Year Model" required>
+
+            <input type="number" name="km_driven" placeholder="Kilometers Driven" required>
+
+            <select name="seller_type" required>
+                <option value="">Select Seller Type</option>
+                <option value="Individual">Individual</option>
+                <option value="Dealer">Dealer</option>
+            </select>
+
+            <select name="owner" required>
+                <option value="">Select Ownership</option>
+                <option value="1st owner">1st owner</option>
+                <option value="2nd owner">2nd owner</option>
+                <option value="3rd owner">3rd owner</option>
+                <option value="4th owner">4th owner</option>
+            </select>
+
+            <input type="number" name="ex_showroom_price" placeholder="Ex-showroom Price" required>
+
+            <button type="submit">Predict Resale Price</button>
+        </form>
+    </div>
+
+    <div class="result-card">
+        {% if result %}
+            <p class="badge">Prediction Result</p>
+
+            <h2>Estimated Resale Price</h2>
+            <h1>₱{{ result }}</h1>
+
+           
+{% if bike_image %}
+    <img
+        src="{{ bike_image }}"
+        class="bike-preview"
+        alt="Motorcycle Image"
+    >
+{% endif %}
+
+            <h3>Currency Equivalent</h3>
+
+            <div class="currency-grid">
+                <p><span>PHP</span> ₱{{ conversions.PHP }}</p>
+                <p><span>USD</span> ${{ conversions.USD }}</p>
+                <p><span>EUR</span> €{{ conversions.EUR }}</p>
+                <p><span>JPY</span> ¥{{ conversions.JPY }}</p>
+                <p><span>GBP</span> £{{ conversions.GBP }}</p>
+            </div>
+
+            <h3>Suggestions and Recommendations</h3>
+
+            <ul class="recommendation-list">
+                {% for rec in recommendations %}
+                    <li>{{ rec }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="badge">Ready to Predict</p>
+
+            <h2>Your prediction result will appear here</h2>
+
+            <p class="section-subtitle">
+                After submitting motorcycle details, this area will show the predicted price,
+                currency conversion, fetched motorcycle image, and selling recommendations.
+            </p>
+
+            <div class="empty-result">
+                <span>🏍️</span>
+                <p>Enter details to generate a smart resale price estimate.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+</body>
+</html>
